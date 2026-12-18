@@ -1,0 +1,28 @@
+@font-face {
+    font-family: "Roboto";
+    src: url('/fonts/Roboto-VariableFont_wdth\,wght.ttf')format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("/fonts/Roboto-Italic-VariableFont_wdth\,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+}
+
+body, h1, h2 {
+    margin: 0;
+    padding: 0;
+}
+
+body > * {
+    border: 1px solid red;
+}

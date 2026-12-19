@@ -78,6 +78,10 @@ form label {
     border-top-right-radius:0.5rem;;
 }
 
+form label:hover, form input[type="checkbox"]:hover {
+    cursor: pointer;
+}
+
 form input:not([type="checkbox"]) {
     border-radius: 4px;
     border-top-left-radius: 0px;;
@@ -97,6 +101,8 @@ form input:not([type="checkbox"]):focus {
 
 form label[for="isRead"] {
     box-shadow: rgb(90, 90, 90) 4px 4px 4px;
+    border-bottom-right-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
 }
 
 form input:user-invalid {

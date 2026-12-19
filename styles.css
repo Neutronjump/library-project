@@ -184,6 +184,7 @@ button:active {
     border-bottom: 2px solid var(--yellow);
     padding-bottom: 4px;
     margin-bottom: 4px;
+    overflow-wrap: break-word;
 }
 
 .card-delete {
@@ -210,6 +211,8 @@ button:active {
     position: relative;
     padding-top: 1rem;
     font-weight: 450;
+    cursor: pointer;
+    user-select: none;
 }
 
 .card-is-read::after, .card-not-read::after {
@@ -219,7 +222,8 @@ button:active {
     font-size: 1.5rem;
     bottom: 1%;
     top: 20%;
-    left: 3rem
+    left: 3rem;
+    cursor: pointer;
 }
 
 .card-is-read::after {

@@ -3,22 +3,32 @@ const cardLibrary = document.querySelector(".card-container");
 const form = document.querySelector(".book-form");
 const cardContainer = document.querySelector(".card-container");
 
-
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     addBookToLibrary(getFormInputs(form));
     displayLibrary();
 })
 
+cardContainer.addEventListener("click", (e) => {
+    const cardIsReadButton = e.target.closest(".card-is-read, .card-not-read")
+    if (!cardIsReadButton) return;
+    const bookID = e.target.parentElement.id;
+    const bookIndex = myLibrary.findIndex(myLibrary => myLibrary.id === bookID);
+    if (cardIsReadButton.matches(".card-is-read")) {
+        cardIsReadButton.classList.replace("card-is-read", "card-not-read");
+        myLibrary[bookIndex].isRead = false;
+    }
+    else if (cardIsReadButton.matches(".card-not-read")) {
+        cardIsReadButton.classList.replace("card-not-read", "card-is-read");
+        myLibrary[bookIndex].isRead = true;
+    }
+})
 
 cardContainer.addEventListener("click", (e) => {
     const deleteButton = e.target.closest("button");
     if (!deleteButton) return;
     deleteBook(e);
 })
-
-
-
 
 function Book(title, author, pages, isRead){
     this.title = title
@@ -29,7 +39,7 @@ function Book(title, author, pages, isRead){
 }
 
 function addBookToLibrary(formInputs) {
-    myLibrary.push(new Book(formInputs[0], formInputs[1], formInputs[2], formInputs[3]));
+    myLibrary.push(new Book(formInputs[0], formInputs[1], formInputs[2], false));
 }
 
 function displayLibrary() {
@@ -62,8 +72,7 @@ function displayLibrary() {
 
         const cardIsRead = document.createElement("p");
         cardIsRead.textContent = "Read?";
-        if (isBookRead) cardIsRead.classList.add("card-is-read");
-        else cardIsRead.classList.add("card-not-read");
+        cardIsRead.classList.add("card-not-read");
 
         newCard.append(cardTitle, deleteButton, cardAuthor, cardPages, cardIsRead);
         cardLibrary.append(newCard);
@@ -76,9 +85,8 @@ function getFormInputs(form) {
     const bookTitle = formData.get("book_title");
     const bookAuthor = formData.get("book_author");
     const bookPages = formData.get("page_count");
-    const bookIsRead = formData.has("is_read");
 
-    return [bookTitle,bookAuthor,bookPages,bookIsRead];
+    return [bookTitle,bookAuthor,bookPages];
 }
 
 function deleteBook(e) {
@@ -88,5 +96,3 @@ function deleteBook(e) {
     book.remove();
     myLibrary.splice(bookIndex, 1);
 }
-
-

@@ -1,6 +1,7 @@
 const myLibrary = [];
 const cardLibrary = document.querySelector(".card-container");
 const form = document.querySelector(".book-form");
+const cardContainer = document.querySelector(".card-container");
 
 
 form.addEventListener("submit", (e) => {
@@ -10,13 +11,21 @@ form.addEventListener("submit", (e) => {
 })
 
 
+cardContainer.addEventListener("click", (e) => {
+    const deleteButton = e.target.closest("button");
+    if (!deleteButton) return;
+    deleteBook(e);
+})
+
+
+
 
 function Book(title, author, pages, isRead){
     this.title = title
     this.author = author
     this.pages = pages
     this.isRead = isRead
-    this.id = crypto.randomUUID();
+    this.id = "b" + crypto.randomUUID();
 }
 
 function addBookToLibrary(formInputs) {
@@ -72,5 +81,12 @@ function getFormInputs(form) {
     return [bookTitle,bookAuthor,bookPages,bookIsRead];
 }
 
+function deleteBook(e) {
+    const bookID = e.target.parentElement.id;
+    const bookIndex = myLibrary.findIndex(myLibrary => myLibrary.id === bookID)
+    const book = cardContainer.querySelector("#"+ bookID);
+    book.remove();
+    myLibrary.splice(bookIndex, 1);
+}
 
 

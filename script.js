@@ -1,5 +1,15 @@
 const myLibrary = [];
 const cardLibrary = document.querySelector(".card-container");
+const form = document.querySelector(".book-form");
+
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    addBookToLibrary(getFormInputs(form));
+    displayLibrary();
+})
+
+
 
 function Book(title, author, pages, isRead){
     this.title = title
@@ -9,12 +19,12 @@ function Book(title, author, pages, isRead){
     this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary(title, author, pages, isRead) {
-    myLibrary.push(new Book(title,author,pages, isRead));
+function addBookToLibrary(formInputs) {
+    myLibrary.push(new Book(formInputs[0], formInputs[1], formInputs[2], formInputs[3]));
 }
 
 function displayLibrary() {
-    for (let i = 0; i < myLibrary.length; i++) {
+    for (let i = cardLibrary.children.length; i < myLibrary.length; i++) {
         const bookTitle = myLibrary[i].title;
         const bookAuthor = myLibrary[i].author;
         const bookPages = myLibrary[i].pages
@@ -50,3 +60,17 @@ function displayLibrary() {
         cardLibrary.append(newCard);
     }
 }
+
+function getFormInputs(form) {
+    const formData = new FormData(form);
+
+    const bookTitle = formData.get("book_title");
+    const bookAuthor = formData.get("book_author");
+    const bookPages = formData.get("page_count");
+    const bookIsRead = formData.has("is_read");
+
+    return [bookTitle,bookAuthor,bookPages,bookIsRead];
+}
+
+
+

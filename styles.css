@@ -161,6 +161,7 @@ button:active {
     grid-template: 1fr / repeat(auto-fit, minmax(16rem, 1fr));
     max-height: 100%;
     overflow-y: auto;
+    overflow-x: hidden;
     gap: 1rem;
 }
 
@@ -190,8 +191,9 @@ button:active {
     width: 2rem;
     height: 2rem;
     padding: 0;
-    top: 5%;
-    right: 5%;
+    bottom: 7%;
+    right: 2%;
+    z-index: 1;
 }
 
 .card-author {
@@ -217,7 +219,7 @@ button:active {
     font-size: 1.5rem;
     bottom: 1%;
     top: 20%;
-    left: 20%
+    left: 3rem
 }
 
 .card-is-read::after {
